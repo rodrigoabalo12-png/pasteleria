@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi PWA</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1A1A2E">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="logo">Mi<span>PWA</span></div>
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#">Acerca</a>
+    <a href="#">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="tag">⚡ Progressive Web App</span>
+    <h1>Una app <em>rápida</em> y moderna</h1>
+    <p class="subtitle">Funciona en cualquier dispositivo, incluso sin conexión.</p>
+
+    <div class="btn-group">
+      <button class="btn-primary" id="btnToast">Haz clic aquí</button>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>¿Por qué una PWA?</h2>
+
+  <div class="features-grid">
+    <div class="feature-card">🌐 Sin instalación</div>
+    <div class="feature-card">📶 Funciona offline</div>
+    <div class="feature-card">⚡ Súper rápida</div>
+  </div>
+</section>
+
+<div class="toast" id="toast">¡Hola! La PWA funciona 🎉</div>
+
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js")
+    .then(() => console.log("✅ Service Worker registrado"))
+    .catch(err => console.log(err));
+}
+</script>
+
+</body>
+</html>
